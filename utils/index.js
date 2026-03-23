@@ -1,6 +1,6 @@
 import { books } from "../main.js";
 import createLists from "./lists.js";
-import { createModal } from "./modal.js";
+import { openModal } from "./modal.js";
 
 const findBookById = (id) => {
   return books.find((book) => book.id === id);
@@ -34,6 +34,8 @@ export const onSubmit = (data, editId = null) => {
     books.push(book);
   }
 
+  console.log(books);
+
   localStorage.setItem("books", JSON.stringify(books));
   renderElement();
 };
@@ -41,8 +43,8 @@ export const onSubmit = (data, editId = null) => {
 export const editBook = (id) => {
   const book = findBookById(id);
 
-  createModal({
-    title: "Edit Buku",
+  openModal({
+    heading: "Edit Buku",
     data: book,
     onSubmit: (data) => onSubmit(data, id),
   });

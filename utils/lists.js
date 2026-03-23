@@ -24,44 +24,44 @@ export default function createLists(title, books) {
             data-bookid="${id}"
             data-testid="bookItem"
             class="group flex justify-between items-center p-4 bg-background/30 border-b border-main/30 last:border-0 hover:bg-background/20"
-            >
-                <div class="flex gap-2 items-start">
-                    <span class="text-xs font-bold opacity-50">${i + 1}.</span>
-                    <div class="space-y-1">
-                    <h3 data-testid="bookItemTitle" class="font-bold text-sm">
-                        ${title}
-                        <span
-                        data-testid="bookItemYear"
-                        class="text-[10px] font-light tracking-wide"
-                        >(${year})</span
-                        >
-                    </h3>
-                    <p data-testid="bookItemAuthor" class="text-xs">${author}</p>
-                    </div>
-                </div>
-                <div class="md:opacity-0 group-hover:opacity-100 flex gap-2 items-center">
+        >
+            <div class="flex gap-2 items-start">
+                <span class="text-xs font-bold opacity-50">${i + 1}.</span>
+                <div class="space-y-1">
+                <h3 data-testid="bookItemTitle" class="font-bold text-sm">
+                    ${title}
                     <span
-                        data-testid="bookItemIsCompleteButton"
-                        class="material-symbols-outlined cursor-pointer hover:text-green-600"
-                        title=${isCompleted ? "Baca lagi" : "Selesai"}
+                    data-testid="bookItemYear"
+                    class="text-[10px] font-light tracking-wide"
+                    >(${year})</span
                     >
-                      ${isCompleted ? "undo" : "check"}
-                    </span>
-                    <span
-                        data-testid="bookItemDeleteButton"
-                        class="material-symbols-outlined cursor-pointer hover:text-rose-600"
-                        title="Hapus"
-                    >
-                       delete
-                    </span>
-                        <span
-                        data-testid="bookItemEditButton"
-                        class="material-symbols-outlined cursor-pointer hover:text-main"
-                        title="Edit"
-                    >
-                      edit
-                    </span>
+                </h3>
+                <p data-testid="bookItemAuthor" class="text-xs">${author}</p>
                 </div>
+            </div>
+            <div class="md:opacity-0 group-hover:opacity-100 flex gap-2 items-center">
+                <span
+                    data-testid="bookItemIsCompleteButton"
+                    class="material-symbols-outlined cursor-pointer hover:text-green-600"
+                    title=${isCompleted ? "Baca lagi" : "Selesai"}
+                >
+                  ${isCompleted ? "undo" : "check"}
+                </span>
+                <span
+                    data-testid="bookItemDeleteButton"
+                    class="material-symbols-outlined cursor-pointer hover:text-rose-600"
+                    title="Hapus"
+                >
+                    delete
+                </span>
+                    <span
+                    data-testid="bookItemEditButton"
+                    class="material-symbols-outlined cursor-pointer hover:text-main"
+                    title="Edit"
+                >
+                  edit
+                </span>
+            </div>
         </li>
     `;
   });

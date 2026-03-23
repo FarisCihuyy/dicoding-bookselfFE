@@ -83,26 +83,19 @@
       }
     </style>
   </head>
-  <body class="p-4 md:p-8 flex justify-center md:items-center min-h-screen">
-    <div
-      class="fixed inset-0 z-50 backdrop-blur bg-black/30 hidden justify-center"
-    >
-      <input
-        type="text"
-        name="searchModal"
-        id="searchModal"
-        placeholder="Cari Buku"
-        class="mt-24 w-80 h-fit outline-2 outline-black p-2 text-sm bg-foreground dark:bg-txtPrimary/30 shadow-card"
-      />
-    </div>
-
+  <body class="p-4 md:p-8 flex justify-center min-h-screen">
     <div class="w-full max-w-2xl">
       <header class="card flex justify-between items-center mb-4 md:mb-8">
         <h1 class="uppercase hidden md:block">Bookself</h1>
         <h1 class="uppercase block md:hidden">BS</h1>
         <div class="flex items-center gap-4">
-          <label for="search" class="group/search relative w-40 md:w-60">
+          <label
+            data-testid="searchBookForm"
+            for="search"
+            class="group/search relative w-40 md:w-60"
+          >
             <input
+              data-testid="searchBookFormTitleInput"
               type="text"
               name="search"
               id="search"
@@ -110,6 +103,7 @@
               placeholder="Cari buku"
             />
             <span
+              data-testid="searchBookFormSubmitButton"
               class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none p-1 opacity-50 group-focus-within/search:opacity-100"
             >
               search
@@ -140,14 +134,103 @@
       </header>
       <main class="space-y-4">
         <section
+          data-testid="incompleteBookList"
           id="unfinished"
           class="card bg-foreground md:bg-background/30"
         ></section>
         <section
           id="finished"
+          data-testid="completeBookList"
           class="card bg-foreground md:bg-background/30"
         ></section>
       </main>
     </div>
+
+    <!-- Modal -->
+    <section
+      id="modalForm"
+      class="fixed bg-black/30 backdrop-blur inset-0 p-4 items-center justify-center"
+      style="display: none"
+    >
+      <div
+        class="relative card w-full max-w-sm bg-foreground md:bg-background/30"
+      >
+        <div
+          id="close-btn"
+          class="btn size-6 absolute top-2 right-2 cursor-pointer"
+        >
+          <span class="material-symbols-outlined"> close </span>
+        </div>
+        <h2 id="heading"></h2>
+        <form data-testid="bookForm" class="mt-8 space-y-4 w-full">
+          <div class="flex flex-col gap-1">
+            <label for="title" class="label">Judul buku</label>
+            <input
+              data-testid="bookFormTitleInput"
+              id="title"
+              type="text"
+              name="title"
+              value=""
+              required
+              placeholder="Judul buku"
+              class="input"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="author" class="label">Penulis</label>
+            <input
+              data-testid="bookFormAuthorInput"
+              id="author"
+              type="text"
+              name="author"
+              value=""
+              required
+              placeholder="Penulis"
+              class="input"
+            />
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <label for="year" class="label">Tahun Rilis</label>
+            <input
+              data-testid="bookFormYearInput"
+              id="year"
+              type="number"
+              name="year"
+              value=""
+              required
+              placeholder="Tahun"
+              class="input"
+            />
+          </div>
+
+          <label class="flex items-center gap-2 cursor-pointer relative">
+            <input
+              data-testid="bookFormIsCompleteCheckbox"
+              type="checkbox"
+              name="isCompleted"
+              class="peer appearance-none size-4 outline-2 outline-black checked:bg-main"
+            />
+
+            <span
+              class="material-symbols-outlined absolute w-4 h-4 -mt-1.5 -ml-1 opacity-0 pointer-events-none peer-checked:opacity-100"
+            >
+              check_small
+            </span>
+
+            <span class="label">Selesai dibaca</span>
+          </label>
+
+          <button
+            data-testid="bookFormSubmitButton"
+            type="submit"
+            class="shadow-card outline-2 outline-black mt-4 w-full bg-main font-bold text-foreground rounded-md p-2 cursor-pointer hover:bg-main/80"
+          >
+            Simpan
+          </button>
+        </form>
+      </div>
+    </section>
   </body>
 </html>
