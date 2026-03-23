@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookshelf App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Onest&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"
+    ></script>
+    <script defer type="module" src="main.js"></script>
+
+    <style type="text/tailwindcss">
+      @custom-variant dark (&:where(.dark, .dark *));
+      @theme {
+        --font-DmSans: "DM Sans", sans-serif;
+        --color-txtPrimary: #000;
+        --color-main: #7a83ff;
+        --color-background: #e0e2ff;
+        --color-foreground: #fff;
+
+        --shadow-card: 4px 4px 0 #000;
+      }
+
+      .dark {
+        --color-background: #20294b;
+        --color-txtPrimary: #eeefe9;
+        --color-foreground: #1f1f1f;
+      }
+
+      * {
+        @apply transition-colors duration-300;
+      }
+
+      body {
+        @apply font-DmSans bg-background text-txtPrimary;
+      }
+
+      h1,
+      h2,
+      h3 {
+        @apply font-bold;
+      }
+
+      h1 {
+        @apply text-2xl;
+      }
+
+      h2 {
+        @apply text-xl;
+      }
+
+      .card {
+        box-shadow: var(--shadow-card);
+        border-radius: 0.25rem;
+        outline: 2px solid #000;
+        background-color: var(--color-foreground);
+        padding: 1rem;
+      }
+
+      .label {
+        @apply font-semibold text-sm md:text-base;
+      }
+
+      .input {
+        @apply bg-background/30 md:bg-foreground shadow-card rounded-sm outline-2 outline-black p-2;
+      }
+
+      .btn {
+        @apply outline-2 outline-black shadow-card bg-main grid place-items-center hover:bg-main/80 cursor-pointer;
+      }
+    </style>
+  </head>
+  <body class="p-4 md:p-8 flex justify-center md:items-center min-h-screen">
+    <div class="w-full max-w-2xl">
+      <header class="card flex justify-between items-center mb-4 md:mb-8">
+        <h1 class="uppercase">Bookself</h1>
+        <div class="flex items-center gap-4">
+          <button
+            id="toggle-dark-mode"
+            class="relative rounded-full p-1 size-8 grid place-items-center select-none"
+          >
+            <span
+              class="size-6 absolute bg-amber-400/50 dark:bg-slate-400/50 rounded-full blur"
+            ></span>
+            <span
+              class="light-mode material-symbols-outlined absolute left-1/2 top-1/2 -translate-1/2"
+            >
+              light_mode
+            </span>
+            <span
+              class="dark-mode material-symbols-outlined absolute left-1/2 top-1/2 -translate-1/2"
+            >
+              dark_mode
+            </span>
+          </button>
+          <button id="add-btn" class="btn size-8" title="Buku Baru">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+        </div>
+      </header>
+      <main class="space-y-4">
+        <section id="unfinished" class="card bg-foreground md:bg-background/30">
+          <h2>Sedang Dibaca</h2>
+          <ol class="outline-2 outline-black mt-8">
+            <li
+              data-bookId="1921928"
+              data-testId="bookItem"
+              class="group flex justify-between items-center p-4 bg-background/30 border-b border-main/30 last:border-0 hover:bg-background/20"
+            >
+              <div class="flex gap-2 items-start">
+                <span class="text-xs font-bold opacity-50">1.</span>
+                <div class="space-y-1">
+                  <h3 data-testId="bookItemTitle" class="font-bold text-sm">
+                    Judul Buku
+                    <span
+                      data-testid="bookItemYear"
+                      class="text-[10px] font-thin tracking-wide"
+                      >(1919)</span
+                    >
+                  </h3>
+                  <p data-testid="bookItemAuthor" class="text-xs">Penulis</p>
+                </div>
+              </div>
+              <div
+                class="md:opacity-0 group-hover:opacity-100 flex gap-2 items-center"
+              >
+                <span
+                  data-testid="bookItemIsCompleteButton"
+                  class="material-symbols-outlined"
+                  title="Selesai"
+                >
+                  check
+                </span>
+                <span
+                  data-testid="bookItemDeleteButton"
+                  class="material-symbols-outlined"
+                  title="Hapus"
+                >
+                  delete
+                </span>
+                <span
+                  data-testid="bookItemEditButton"
+                  class="material-symbols-outlined"
+                  title="Edit"
+                >
+                  edit
+                </span>
+              </div>
+            </li>
+          </ol>
+        </section>
+        <section id="finished" class="card bg-foreground md:bg-background/30">
+          <h2>Selesai Dibaca</h2>
+          <div
+            class="outline-2 outline-black bg-background/30 mt-8 divide-y divide-main/30"
+          >
+            <article class="flex justify-between items-center p-2">
+              <div class="space-y-1">
+                <h3 class="font-bold text-sm">
+                  Judul Buku
+                  <span class="text-[10px] font-thin tracking-wide"
+                    >(1919)</span
+                  >
+                </h3>
+                <p class="text-xs">Penulis</p>
+              </div>
+              <div class="flex gap-2 items-center">
+                <span class="material-symbols-outlined" title="Edit">
+                  edit
+                </span>
+                <span class="material-symbols-outlined" title="Kembali Baca">
+                  undo
+                </span>
+                <span class="material-symbols-outlined" title="Hapus">
+                  delete
+                </span>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
