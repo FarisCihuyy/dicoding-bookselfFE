@@ -41,7 +41,7 @@ export function createModal({ title = "Modal", data, onSubmit }) {
         </label>
 
         <button type="submit"
-          class="mt-4 w-full bg-main font-bold text-foreground rounded-md p-2">
+          class="shadow-card outline-2 outline-black mt-4 w-full bg-main font-bold text-foreground rounded-md p-2 cursor-pointer hover:bg-main/80">
           Simpan
         </button>
       </form>
@@ -68,12 +68,10 @@ export function createModal({ title = "Modal", data, onSubmit }) {
     modal.remove();
   });
 
-  //   close btn
   modal.querySelector("#close-btn").addEventListener("click", () => {
     modal.remove();
   });
 
-  //   Klik diluar modal
   modal.addEventListener("click", (e) => {
     if (e.target === modal) modal.remove();
   });

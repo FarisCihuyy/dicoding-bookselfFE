@@ -1,4 +1,4 @@
-import { onSubmit, renderElement } from "./utils/index.js";
+import { debounce, onSubmit, renderElement } from "./utils/index.js";
 import { createModal } from "./utils/modal.js";
 
 export const books = JSON.parse(localStorage.getItem("books")) || [];
@@ -26,12 +26,22 @@ function updateIcon() {
   toggleTheme.querySelector(".light-mode").style.opacity = isDark ? 1 : 0;
 }
 
-const addBtn = document.getElementById("add-btn");
+const search = document.getElementById("search");
+let keyword = "";
 
+search.addEventListener(
+  "input",
+  debounce((e) => {
+    keyword = e.target.value;
+    renderElement(keyword);
+  }, 500),
+);
+
+const addBtn = document.getElementById("add-btn");
 addBtn.addEventListener("click", () => {
   createModal({ title: "Tambah Buku", onSubmit });
 });
 
 window.addEventListener("DOMContentLoaded", () => {
-  renderElement();
+  renderElement(keyword);
 });

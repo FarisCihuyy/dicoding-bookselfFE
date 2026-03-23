@@ -32,7 +32,7 @@ export default function createLists(title, books) {
                         ${title}
                         <span
                         data-testid="bookItemYear"
-                        class="text-[10px] font-thin tracking-wide"
+                        class="text-[10px] font-light tracking-wide"
                         >(${year})</span
                         >
                     </h3>

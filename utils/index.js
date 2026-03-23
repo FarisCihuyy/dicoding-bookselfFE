@@ -18,20 +18,34 @@ export const createId = () => {
   return Date.now().toString().slice(-8);
 };
 
-export const onSubmit = (data) => {
-  const id = createId();
+export const onSubmit = (data, editId = null) => {
   const { title, author, year, isCompleted } = data;
   const convertedYear = parseInt(year);
-  const book = { id, title, author, year: convertedYear, isCompleted };
-  books.push(book);
+
+  if (editId) {
+    const book = findBookById(editId);
+    book.title = title;
+    book.author = author;
+    book.year = convertedYear;
+    book.isCompleted = isCompleted;
+  } else {
+    const id = createId();
+    const book = { id, title, author, year: convertedYear, isCompleted };
+    books.push(book);
+  }
+
   localStorage.setItem("books", JSON.stringify(books));
   renderElement();
 };
 
 export const editBook = (id) => {
   const book = findBookById(id);
-  createModal({ title: "Edit Buku", data: book, onSubmit });
-  renderElement();
+
+  createModal({
+    title: "Edit Buku",
+    data: book,
+    onSubmit: (data) => onSubmit(data, id),
+  });
 };
 
 export const deleteBook = (id) => {
@@ -48,13 +62,28 @@ export const updateIsCompleted = (id) => {
   renderElement();
 };
 
-export function renderElement() {
+export function debounce(fn, delay) {
+  let timeout;
+  return function (...args) {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+export function renderElement(keyword = "") {
   const finished = document.getElementById("finished");
   const unfinished = document.getElementById("unfinished");
 
-  finished.innerHTML = "";
-  finished.append(createLists("Selesai Dibaca", getFinishedBook()));
+  const filtered = books.filter((b) =>
+    b.title.toLowerCase().includes(keyword.toLowerCase()),
+  );
 
+  const finishedBooks = filtered.filter((b) => b.isCompleted);
+  const unfinishedBooks = filtered.filter((b) => !b.isCompleted);
+
+  finished.innerHTML = "";
   unfinished.innerHTML = "";
-  unfinished.append(createLists("Sedang Dibaca", getUnfinishedBook()));
+
+  finished.append(createLists("Selesai Dibaca", finishedBooks));
+  unfinished.append(createLists("Sedang Dibaca", unfinishedBooks));
 }
